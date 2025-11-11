@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Feliz Cumpleaños — De Fátima</title>
+
+  <!-- Google Font (puedes cambiarla si quieres) -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0f6fb2;        /* fondo azul */
+      --card-bg: #eaf6ff;   /* tarjeta interior */
+      --accent: #e83b64;    /* acento rosa/rojo */
+      --text-dark: #072033;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg) 0%, #0b5f94 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      color: #033047;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px 20px;
+      box-sizing:border-box;
+    }
+
+    .card{
+      width:900px;
+      max-width:100%;
+      background: linear-gradient(180deg, var(--card-bg), #ffffff);
+      border-radius:18px;
+      box-shadow: 0 18px 40px rgba(3,16,30,0.35);
+      padding:36px;
+      box-sizing:border-box;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      margin-bottom:18px;
+    }
+
+    .badge{
+      background:var(--accent);
+      color:white;
+      padding:10px 14px;
+      border-radius:12px;
+      font-weight:700;
+      letter-spacing:0.6px;
+      box-shadow:0 6px 18px rgba(232,59,100,0.25);
+    }
+
+    .title{
+      font-family:"Playfair Display", serif;
+      font-size:22px;
+      color:var(--text-dark);
+      margin:0;
+    }
+
+    .subtitle{
+      margin:0;
+      color:#3b6b86;
+      font-size:13px;
+      opacity:0.95;
+    }
+
+    .content{
+      display:flex;
+      gap:28px;
+      align-items:stretch;
+      flex-wrap:wrap;
+    }
+
+    .left{
+      flex: 1 1 360px;
+      min-width:280px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .card-preview{
+      width:320px;
+      max-width:100%;
+      background: linear-gradient(180deg,#1f8ac4,#1b6ea6);
+      color:white;
+      border-radius:12px;
+      padding:22px;
+      box-sizing:border-box;
+      text-align:center;
+      box-shadow: inset 0 -20px 40px rgba(0,0,0,0.08);
+      position:relative;
+    }
+
+    .card-preview h1{
+      margin:0;
+      font-family:"Playfair Display", serif;
+      font-size:28px;
+      letter-spacing:0.6px;
+    }
+
+    .card-preview .butter{
+      font-size:42px;
+      margin-top:10px;
+    }
+
+    .letter{
+      flex: 1 1 420px;
+      min-width:300px;
+      background: white;
+      border-radius:10px;
+      padding:20px 22px;
+      box-sizing:border-box;
+      box-shadow: 0 8px 24px rgba(3,16,30,0.08);
+      color:var(--text-dark);
+    }
+
+    .letter h2{
+      margin:0 0 8px 0;
+      font-family:"Playfair Display", serif;
+      font-size:20px;
+      color:var(--text-dark);
+    }
+
+    .letter p{
+      margin:10px 0;
+      line-height:1.55;
+      font-size:15px;
+      color:#16424f;
+    }
+
+    .signature{
+      margin-top:16px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .sig-name{
+      font-family:"Playfair Display", serif;
+      font-weight:700;
+      color:var(--accent);
+      font-size:18px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      margin-top:18px;
+    }
+
+    button.btn{
+      border:0;
+      padding:10px 14px;
+      border-radius:10px;
+      background:var(--bg);
+      color:white;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow:0 8px 18px rgba(5,30,50,0.12);
+    }
+
+    button.btn.ghost{
+      background:transparent;
+      color:var(--text-dark);
+      border:1px solid rgba(3,16,30,0.06);
+    }
+
+    .small{
+      font-size:13px;
+      color:#3b6b86;
+      margin-top:10px;
+    }
+
+    /* responsive */
+    @media (max-width:820px){
+      .content{ flex-direction:column; }
+      .left{ order:2 }
+      .letter{ order:1 }
+    }
+
+    /* printable card styles (hidden UI for export) */
+    .export-card{
+      width:8.9cm;         /* tamaño UNO solicitado */
+      height:5.7cm;
+      background: linear-gradient(180deg,#1f8ac4,#1b6ea6);
+      color:white;
+      border-radius:6px;
+      padding:12px;
+      box-sizing:border-box;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      align-items:center;
+      position:relative;
+      text-align:center;
+      font-family:"Playfair Display", serif;
+    }
+
+    .export-card h3{
+      margin:0;
+      font-size:18px;
+      letter-spacing:0.6px;
+    }
+
+    .export-card .center-figure{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      justify-content:center;
+      margin-top:4px;
+    }
+
+    .export-card .center-figure .emoji{
+      font-size:28px;
+      margin-left:6px;
+    }
+
+    .export-card .bottom{
+      font-weight:700;
+      font-size:18px;
+      margin-bottom:2px;
+    }
+
+    /* hide controls when printing */
+    @media print{
+      body{ background:white; }
+      .wrap{ padding:0; }
+      .card{ box-shadow:none; border-radius:0; width:100%; padding:0; }
+      .topbar, .actions, .small { display:none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="page">
+      <div class="topbar">
+        <div class="badge">20 • Cumpleaños</div>
+        <div>
+          <h1 class="title">Para mi amor — un regalo especial</h1>
+          <div class="subtitle">Una carta y tarjeta digital que puedes compartir fácilmente</div>
+        </div>
+      </div>
+
+      <div class="content">
+        <!-- LEFT: vista previa / tarjeta exportable -->
+        <div class="left">
+          <!-- Este bloque será el que se exporte como imagen/PDF -->
+          <div id="exportArea" class="export-card" role="article" aria-label="Tarjeta de cumpleaños">
+            <h3>Mi flor favorita 🌹</h3>
+
+            <div class="center-figure" aria-hidden="true">
+              <div style="font-size:34px;">🦋</div>
+              <div style="text-align:left; max-width:220px; font-size:12.5px; color: rgba(255,255,255,0.95);">
+                <strong style="display:block; font-size:13px; margin-bottom:6px;">De Fatima Al Zahra</strong>
+                <span style="font-family:monospace; font-size:11px; opacity:0.95;">Un año juntos • Primer aniversario</span>
+              </div>
+            </div>
+
+            <div style="flex:1;"></div>
+
+            <div class="bottom" style="width:100%; display:flex; justify-content:center; gap:12px; align-items:center;">
+              <span style="background:rgba(255,255,255,0.08); padding:6px 10px; border-radius:8px; font-size:12px;">LOVE YOU MORE</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: la carta -->
+        <div class="letter">
+          <h2>Mi flor favorita 🌹</h2>
+
+          <p>
+            Hoy no solo celebro que cumples 20 años, sino también el increíble privilegio de haber pasado un año a tu lado, conociéndote, amándote, y compartiendo contigo el segundo cumpleaños.
+          </p>
+
+          <p>
+            Siento una mezcla de felicidad, amor y alegría que me cuesta ponerlo en palabras, porque desde que llegaste, mi mundo tiene color, calma y sentido.
+          </p>
+
+          <p>
+            Eres mi persona favorita, mi paz y mi caos, el abrazo donde todo tiene solución y la mirada donde siempre quiero quedarme. Has estado conmigo en mis días más bonitos, pero también en los más difíciles, y aun así elegiste quedarte, elegiste amarme, elegiste nosotros.
+          </p>
+
+          <p>
+            Y eso es algo que valoro más de lo que podré decirte jamás.
+          </p>
+
+          <p>
+            Gracias por enseñarme lo que es el amor de verdad: ese que no solo dice “te amo”, sino que lo demuestra cada día con paciencia, con apoyo, con ternura.
+          </p>
+
+          <p>
+            Gracias por hacerme sentir especial, por cuidar de mí incluso cuando no lo pido, y por hacerme reír cuando más lo necesito.
+          </p>
+
+          <p>
+            Hoy quiero prometerte lo mismo que tú me prometiste, que siempre estaré aquí, en todas tus versiones, en todos tus días, acompañándote, apoyándote y amándote más allá de las palabras.
+          </p>
+
+          <p>
+            Porque tú no eres solo mi novio, eres mi hogar, mi mejor amigo, y la persona con la que quiero seguir creciendo y soñando.
+          </p>
+
+          <p>
+            Te amo infinitamente, más de lo que imaginas, y más de lo que podré decirte jamás.
+          </p>
+
+          <p>
+            Feliz cumpleaños, mi vida. Que este nuevo año te traiga todo lo que mereces y que sigamos cumpliendo muchos más juntos 💞
+          </p>
+
+          <div class="signature">
+            <div>
+              <div class="sig-name">Tu mariposa favorita 🦋</div>
+              <div style="font-size:12px; color:#6a97a9;">De Fatima al Zahra</div>
+            </div>
+          </div>
+
+          <div class="actions" style="margin-top:14px;">
+            <button class="btn" id="downloadPng">📥 Descargar imagen (PNG)</button>
+            <button class="btn ghost" id="printBtn">🖨 Imprimir / Guardar PDF</button>
+            <button class="btn ghost" id="copyText">📋 Copiar carta</button>
+          </div>
+
+          <div class="small">Consejo: si quieres compartir por WhatsApp/Telegram, descarga la imagen y envíala como archivo para conservar la calidad.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- html2canvas para exportar la tarjeta como imagen -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <script>
+    // Export a PNG
+    document.getElementById('downloadPng').addEventListener('click', function(){
+      const target = document.getElementById('exportArea');
+
+      // Temporarily increase scale for better resolution
+      const scale = 2;
+      const rect = target.getBoundingClientRect();
+      html2canvas(target, {
+        backgroundColor: null,
+        scale: scale,
+        width: rect.width,
+        height: rect.height,
+        useCORS: true,
+      }).then(canvas => {
+        // Create download link
+        const link = document.createElement('a');
+        link.download = 'tarjeta_cumple_fatima.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      }).catch(err => {
+        alert('Error al generar la imagen. Intenta de nuevo o abre esta página en Chrome/Firefox.');
+        console.error(err);
+      });
+    });
+
+    // Print (opens print dialog)
+    document.getElementById('printBtn').addEventListener('click', function(){
+      // Abrir una nueva ventana con solo la tarjeta para imprimir limpio
+      const exportHtml = document.getElementById('exportArea').outerHTML;
+      const popup = window.open('', '_blank', 'width=820,height=560');
+      popup.document.open();
+      popup.document.write(\`
+        <html>
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width,initial-scale=1">
+            <title>Imprimir tarjeta</title>
+            <style>
+              body{ margin:0; display:flex; align-items:center; justify-content:center; height:100vh; background:white; }
+              .wrap{ transform:scale(1); }
+            </style>
+          </head>
+          <body>\${exportHtml}</body>
+        </html>
+      \`);
+      popup.document.close();
+      // Dejar una fracción de segundo para cargar y luego imprimir
+      setTimeout(()=> popup.print(), 400);
+    });
+
+    // Copiar texto al portapapeles
+    document.getElementById('copyText').addEventListener('click', async function(){
+      const lines = [
+        "Mi flor favorita 🌹",
+        "",
+        "Hoy no solo celebro que cumples 20 años, sino también el increíble privilegio de haber pasado un año a tu lado, conociéndote, amándote, y compartiendo contigo el segundo cumpleaños.",
+        "",
+        "Siento una mezcla de felicidad, amor y alegría que me cuesta ponerlo en palabras, porque desde que llegaste, mi mundo tiene color, calma y sentido.",
+        "",
+        "Eres mi persona favorita, mi paz y mi caos, el abrazo donde todo tiene solución y la mirada donde siempre quiero quedarme. Has estado conmigo en mis días más bonitos, pero también en los más difíciles, y aun así elegiste quedarte, elegiste amarme, elegiste nosotros.",
+        "",
+        "Y eso es algo que valoro más de lo que podré decirte jamás.",
+        "",
+        "Gracias por enseñarme lo que es el amor de verdad: ese que no solo dice “te amo”, sino que lo demuestra cada día con paciencia, con apoyo, con ternura.",
+        "",
+        "Gracias por hacerme sentir especial, por cuidar de mí incluso cuando no lo pido, y por hacerme reír cuando más lo necesito.",
+        "",
+        "Hoy quiero prometerte lo mismo que tú me prometiste, que siempre estaré aquí, en todas tus versiones, en todos tus días, acompañándote, apoyándote y amándote más allá de las palabras.",
+        "",
+        "Porque tú no eres solo mi novio, eres mi hogar, mi mejor amigo, y la persona con la que quiero seguir creciendo y soñando.",
+        "",
+        "Te amo infinitamente, más de lo que imaginas, y más de lo que podré decirte jamás.",
+        "",
+        "Feliz cumpleaños, mi vida. Que este nuevo año te traiga todo lo que mereces… y que sigamos cumpliendo muchos más juntos 💞",
+        "",
+        "Con todo mi amor,",
+        "Tu mariposa favorita 🦋 — De Fatima al Zahra"
+      ].join("\\n");
+
+      try {
+        await navigator.clipboard.writeText(lines);
+        alert('Carta copiada al portapapeles. Ahora puedes pegarla en un mensaje o en una nota.');
+      } catch (e) {
+        alert('No se pudo copiar automáticamente. Selecciona el texto y copialo manualmente.');
+      }
+    });
+  </script>
+</body>
+</html>
